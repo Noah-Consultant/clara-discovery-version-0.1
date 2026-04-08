@@ -1,0 +1,1033 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pilote · Chief of Staff IA-augmenté — Clara Naïdji</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ═══════════════════════════════════════════
+   VARIABLES & RESET
+   ═══════════════════════════════════════════ */
+:root {
+  --ink: #0f1923;
+  --ink-soft: #1a2a3a;
+  --ink-muted: #2d4052;
+  --slate: #6b8299;
+  --silver: #9bb0c4;
+  --pearl: #d4dfe8;
+  --ivory: #f0f3f6;
+  --white: #fafbfc;
+  --gold: #c8a455;
+  --gold-light: #ddc07a;
+  --gold-soft: rgba(200, 164, 85, 0.12);
+  --gold-glow: rgba(200, 164, 85, 0.06);
+  --accent: #2a6f97;
+  --accent-light: #3d8ab5;
+  --success: #3a7d5c;
+  --success-soft: rgba(58, 125, 92, 0.1);
+  --danger-soft: rgba(196, 122, 90, 0.12);
+  --font-display: 'Cormorant Garamond', Georgia, serif;
+  --font-body: 'DM Sans', -apple-system, sans-serif;
+  --ease: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; font-size: 16px; }
+
+body {
+  font-family: var(--font-body);
+  color: var(--ink);
+  background: var(--white);
+  line-height: 1.7;
+  font-weight: 400;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+/* ═══════════════════════════════════════════
+   UTILITIES
+   ═══════════════════════════════════════════ */
+.container { max-width: 1120px; margin: 0 auto; padding: 0 2rem; }
+.section { padding: 6rem 0; }
+
+.section-label {
+  font-family: var(--font-body);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+.section-label::before { content: ''; display: block; width: 24px; height: 1px; background: var(--gold); }
+
+.section-title {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 3.5vw, 2.8rem);
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--ink);
+  margin-bottom: 1.5rem;
+}
+
+.section-subtitle {
+  font-size: 1.05rem;
+  color: var(--slate);
+  max-width: 620px;
+  line-height: 1.7;
+}
+
+/* ═══════════════════════════════════════════
+   REVEAL ANIMATIONS
+   ═══════════════════════════════════════════ */
+.reveal {
+  opacity: 0;
+  transform: translateY(32px);
+  transition: opacity 0.8s var(--ease-out), transform 0.8s var(--ease-out);
+}
+.reveal.visible { opacity: 1; transform: translateY(0); }
+.reveal-delay-1 { transition-delay: 0.1s; }
+.reveal-delay-2 { transition-delay: 0.2s; }
+.reveal-delay-3 { transition-delay: 0.3s; }
+.reveal-delay-4 { transition-delay: 0.4s; }
+
+/* ═══════════════════════════════════════════
+   NAVIGATION
+   ═══════════════════════════════════════════ */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  padding: 1.2rem 0;
+  transition: all 0.4s var(--ease);
+  background: transparent;
+}
+nav.scrolled {
+  background: rgba(15, 25, 35, 0.95);
+  backdrop-filter: blur(20px);
+  padding: 0.8rem 0;
+  box-shadow: 0 1px 0 rgba(200, 164, 85, 0.1);
+}
+.nav-inner {
+  max-width: 1120px; margin: 0 auto; padding: 0 2rem;
+  display: flex; justify-content: space-between; align-items: center;
+}
+.nav-brand {
+  font-family: var(--font-display);
+  font-size: 1.1rem; font-weight: 600; color: var(--pearl); letter-spacing: 0.02em;
+}
+.nav-cta {
+  font-family: var(--font-body);
+  font-size: 0.78rem; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase;
+  color: var(--gold); text-decoration: none; padding: 0.5rem 1.2rem;
+  border: 1px solid rgba(200, 164, 85, 0.4); border-radius: 2px;
+  transition: all 0.3s var(--ease);
+}
+.nav-cta:hover { background: var(--gold); color: var(--ink); }
+
+/* ═══════════════════════════════════════════
+   HERO
+   ═══════════════════════════════════════════ */
+.hero {
+  min-height: 100vh; display: flex; align-items: center;
+  background: var(--ink); position: relative; overflow: hidden;
+}
+.hero::before {
+  content: ''; position: absolute; top: -50%; right: -20%;
+  width: 80vw; height: 80vw;
+  background: radial-gradient(ellipse, rgba(200, 164, 85, 0.04) 0%, transparent 70%);
+  pointer-events: none;
+}
+.hero::after {
+  content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent); opacity: 0.3;
+}
+.hero-content {
+  position: relative; z-index: 2;
+  max-width: 1120px; margin: 0 auto; padding: 8rem 2rem 6rem;
+}
+.hero-eyebrow {
+  font-family: var(--font-body); font-size: 0.72rem; font-weight: 500;
+  letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold);
+  margin-bottom: 2rem; display: flex; align-items: center; gap: 0.75rem;
+  opacity: 0; animation: fadeUp 0.8s var(--ease-out) 0.3s forwards;
+}
+.hero-eyebrow::before { content: ''; width: 32px; height: 1px; background: var(--gold); }
+
+.hero h1 {
+  font-family: var(--font-display);
+  font-size: clamp(2.2rem, 4.5vw, 3.4rem);
+  font-weight: 500; line-height: 1.15;
+  color: var(--pearl); max-width: 780px; margin-bottom: 1.5rem;
+  opacity: 0; animation: fadeUp 0.8s var(--ease-out) 0.5s forwards;
+}
+.hero h1 em { font-style: italic; color: var(--gold-light); }
+
+.hero-sub {
+  font-size: 1.1rem; font-weight: 300; color: var(--silver);
+  max-width: 580px; line-height: 1.8; margin-bottom: 3.5rem;
+  opacity: 0; animation: fadeUp 0.8s var(--ease-out) 0.7s forwards;
+}
+
+.hero-stats {
+  display: flex; gap: 3rem; margin-bottom: 3.5rem;
+  opacity: 0; animation: fadeUp 0.8s var(--ease-out) 0.9s forwards;
+}
+.hero-stat { position: relative; padding-left: 1.5rem; }
+.hero-stat::before {
+  content: ''; position: absolute; left: 0; top: 0.2rem; bottom: 0.2rem;
+  width: 2px; background: var(--gold); border-radius: 1px;
+}
+.hero-stat-number {
+  font-family: var(--font-display); font-size: 2.4rem; font-weight: 600;
+  color: var(--gold-light); line-height: 1; margin-bottom: 0.3rem;
+}
+.hero-stat-label { font-size: 0.78rem; font-weight: 400; color: var(--silver); }
+
+.hero-cta { opacity: 0; animation: fadeUp 0.8s var(--ease-out) 1.1s forwards; }
+
+.btn-primary {
+  display: inline-flex; align-items: center; gap: 0.75rem;
+  font-family: var(--font-body); font-size: 0.82rem; font-weight: 600;
+  letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--ink); background: var(--gold); border: none;
+  padding: 1rem 2.2rem; cursor: pointer; text-decoration: none; border-radius: 2px;
+  transition: all 0.35s var(--ease);
+}
+.btn-primary:hover {
+  background: var(--gold-light); transform: translateY(-1px);
+  box-shadow: 0 8px 32px rgba(200, 164, 85, 0.25);
+}
+.btn-primary svg { width: 16px; height: 16px; transition: transform 0.3s var(--ease); }
+.btn-primary:hover svg { transform: translateX(3px); }
+
+.btn-primary-dark {
+  display: inline-flex; align-items: center; gap: 0.75rem;
+  font-family: var(--font-body); font-size: 0.82rem; font-weight: 600;
+  letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--pearl); background: var(--ink); border: none;
+  padding: 1rem 2.2rem; cursor: pointer; text-decoration: none; border-radius: 2px;
+  transition: all 0.35s var(--ease);
+}
+.btn-primary-dark:hover {
+  background: var(--ink-soft); transform: translateY(-1px);
+  box-shadow: 0 8px 32px rgba(15, 25, 35, 0.2);
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ═══════════════════════════════════════════
+   CONTEXT (Ce que j'ai entendu)
+   ═══════════════════════════════════════════ */
+.context { background: var(--white); }
+.context-text {
+  font-family: var(--font-display);
+  font-size: clamp(1.2rem, 2vw, 1.5rem);
+  font-weight: 400; font-style: italic;
+  color: var(--ink-soft); max-width: 720px;
+  line-height: 1.7; margin-top: 2rem;
+  border-left: 2px solid var(--gold);
+  padding-left: 1.5rem;
+}
+.context-text strong { font-weight: 600; font-style: normal; color: var(--ink); }
+
+/* ═══════════════════════════════════════════
+   PAIN POINTS
+   ═══════════════════════════════════════════ */
+.pains { background: var(--ivory); }
+
+.pains-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.5rem;
+  margin-top: 3rem;
+}
+
+.pain-card {
+  background: var(--white);
+  border: 1px solid var(--pearl);
+  border-radius: 6px;
+  padding: 2rem;
+  cursor: pointer;
+  transition: all 0.4s var(--ease);
+  position: relative;
+  overflow: hidden;
+}
+.pain-card::before {
+  content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px;
+  background: var(--gold); transform: scaleX(0); transform-origin: left;
+  transition: transform 0.5s var(--ease);
+}
+.pain-card:hover, .pain-card.active {
+  border-color: var(--gold); transform: translateY(-2px);
+  box-shadow: 0 8px 32px rgba(15, 25, 35, 0.06);
+}
+.pain-card:hover::before, .pain-card.active::before { transform: scaleX(1); }
+.pain-card.primary { border-color: var(--gold); background: linear-gradient(135deg, var(--white), var(--gold-glow)); }
+.pain-card.primary::before { transform: scaleX(1); }
+
+.pain-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 0.8rem; }
+.pain-badge {
+  display: inline-block; font-size: 0.62rem; font-weight: 600;
+  letter-spacing: 0.12em; text-transform: uppercase;
+  padding: 0.25rem 0.6rem; border-radius: 2px;
+}
+.pain-badge.high { color: var(--gold); background: var(--gold-soft); }
+.pain-badge.medium { color: var(--accent); background: rgba(42, 111, 151, 0.1); }
+.pain-badge.addon { color: var(--slate); background: rgba(107, 130, 153, 0.1); }
+
+.pain-toggle {
+  width: 24px; height: 24px; display: flex; align-items: center; justify-content: center;
+  color: var(--slate); transition: transform 0.3s var(--ease);
+}
+.pain-card.active .pain-toggle { transform: rotate(180deg); }
+
+.pain-card h3 {
+  font-family: var(--font-display);
+  font-size: 1.25rem; font-weight: 600; color: var(--ink);
+  margin-bottom: 0.5rem; line-height: 1.3;
+}
+.pain-summary { font-size: 0.9rem; color: var(--slate); line-height: 1.6; }
+
+.pain-detail {
+  max-height: 0; overflow: hidden; transition: max-height 0.5s var(--ease);
+}
+.pain-card.active .pain-detail { max-height: 400px; }
+
+.pain-detail-inner {
+  padding-top: 1.2rem; margin-top: 1.2rem;
+  border-top: 1px solid var(--pearl);
+}
+.pain-quote {
+  font-family: var(--font-display);
+  font-size: 1rem; font-style: italic; color: var(--ink-muted);
+  margin-bottom: 1rem; line-height: 1.6;
+  padding-left: 1rem; border-left: 2px solid var(--gold);
+}
+.pain-scores { display: flex; gap: 1.2rem; flex-wrap: wrap; }
+.pain-score-item { display: flex; flex-direction: column; gap: 0.3rem; }
+.pain-score-label { font-size: 0.68rem; font-weight: 500; text-transform: uppercase; letter-spacing: 0.1em; color: var(--slate); }
+.pain-score-bar { display: flex; gap: 3px; }
+.pain-score-dot {
+  width: 8px; height: 8px; border-radius: 50%;
+  background: var(--pearl); transition: background 0.3s var(--ease);
+}
+.pain-score-dot.filled { background: var(--gold); }
+
+/* ═══════════════════════════════════════════
+   PROPOSITION (Deux Axes)
+   ═══════════════════════════════════════════ */
+.proposition { background: var(--white); }
+
+.axes-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+  margin-top: 3rem;
+}
+
+.axe-card {
+  background: var(--white); border: 1px solid var(--pearl);
+  border-radius: 6px; padding: 2.5rem 2rem;
+  transition: all 0.4s var(--ease); position: relative; overflow: hidden;
+}
+.axe-card::before {
+  content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px;
+  background: var(--gold); transform: scaleX(0); transform-origin: left;
+  transition: transform 0.5s var(--ease);
+}
+.axe-card:hover { border-color: var(--gold); transform: translateY(-4px); box-shadow: 0 12px 40px rgba(15,25,35,0.08); }
+.axe-card:hover::before { transform: scaleX(1); }
+.axe-card.featured { border-color: var(--gold); background: linear-gradient(135deg, var(--white), var(--gold-glow)); }
+.axe-card.featured::before { transform: scaleX(1); }
+
+.axe-number {
+  font-family: var(--font-display); font-size: 3rem; font-weight: 300;
+  color: var(--pearl); line-height: 1; margin-bottom: 1rem;
+}
+.axe-card.featured .axe-number { color: var(--gold); }
+.axe-badge {
+  display: inline-block; font-size: 0.68rem; font-weight: 600;
+  letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--gold); background: var(--gold-soft);
+  padding: 0.3rem 0.8rem; border-radius: 2px; margin-bottom: 1rem;
+}
+.axe-card h3 {
+  font-family: var(--font-display); font-size: 1.35rem; font-weight: 600;
+  color: var(--ink); margin-bottom: 0.5rem; line-height: 1.3;
+}
+.axe-tagline {
+  font-family: var(--font-display); font-size: 1.05rem; font-style: italic;
+  color: var(--gold); margin-bottom: 1.2rem;
+}
+.axe-card p { font-size: 0.9rem; color: var(--slate); line-height: 1.7; }
+
+.axe-livrables { margin-top: 1.5rem; }
+.axe-livrable {
+  display: flex; align-items: flex-start; gap: 0.6rem;
+  margin-bottom: 0.6rem; font-size: 0.85rem; color: var(--ink-muted); line-height: 1.5;
+}
+.axe-livrable svg { flex-shrink: 0; width: 16px; height: 16px; color: var(--gold); margin-top: 2px; }
+
+/* Add-on card */
+.addon-card {
+  margin-top: 1.5rem;
+  background: var(--ivory); border: 1px dashed var(--pearl);
+  border-radius: 6px; padding: 1.5rem 2rem;
+}
+.addon-card h4 {
+  font-family: var(--font-display); font-size: 1.1rem; font-weight: 600;
+  color: var(--ink); margin-bottom: 0.3rem;
+}
+.addon-tagline {
+  font-family: var(--font-display); font-size: 0.95rem; font-style: italic;
+  color: var(--slate); margin-bottom: 0.5rem;
+}
+.addon-card p { font-size: 0.85rem; color: var(--slate); line-height: 1.6; }
+
+/* ═══════════════════════════════════════════
+   PROCESS TIMELINE
+   ═══════════════════════════════════════════ */
+.process { background: var(--ivory); }
+
+.process-timeline {
+  display: grid; grid-template-columns: repeat(4, 1fr);
+  gap: 0; margin-top: 3rem; position: relative;
+}
+.process-timeline::before {
+  content: ''; position: absolute; top: 42px; left: 10%; right: 10%;
+  height: 1px; background: linear-gradient(90deg, var(--pearl), var(--gold), var(--pearl));
+}
+.process-step { text-align: center; padding: 0 1rem; position: relative; }
+.process-step-number {
+  width: 48px; height: 48px; border-radius: 50%;
+  background: var(--ink); color: var(--gold);
+  font-family: var(--font-display); font-size: 1.2rem; font-weight: 600;
+  display: flex; align-items: center; justify-content: center;
+  margin: 0 auto 1.5rem; position: relative; z-index: 2;
+  transition: all 0.3s var(--ease);
+}
+.process-step:hover .process-step-number { background: var(--gold); color: var(--ink); transform: scale(1.1); }
+.process-step h4 { font-family: var(--font-display); font-size: 1.1rem; font-weight: 600; color: var(--ink); margin-bottom: 0.4rem; }
+.process-step .step-weeks { font-size: 0.7rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gold); margin-bottom: 0.5rem; }
+.process-step p { font-size: 0.82rem; color: var(--slate); line-height: 1.6; }
+
+/* ═══════════════════════════════════════════
+   SIMULATEUR ROI
+   ═══════════════════════════════════════════ */
+.simulator { background: var(--ink); position: relative; }
+.simulator::before {
+  content: ''; position: absolute; top: 0; left: 0; right: 0; height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent); opacity: 0.3;
+}
+.simulator .section-label { color: var(--gold); }
+.simulator .section-title { color: var(--pearl); }
+.simulator .section-subtitle { color: var(--silver); }
+
+.sim-layout { display: grid; grid-template-columns: 1fr 1.2fr; gap: 3rem; margin-top: 3rem; align-items: start; }
+
+.sim-inputs {
+  background: var(--ink-soft); border: 1px solid var(--ink-muted);
+  border-radius: 6px; padding: 2.5rem;
+}
+.sim-inputs h3 { font-family: var(--font-display); font-size: 1.3rem; font-weight: 600; color: var(--pearl); margin-bottom: 2rem; }
+
+.input-group { margin-bottom: 1.8rem; }
+.input-group:last-child { margin-bottom: 0; }
+.input-group label {
+  display: flex; justify-content: space-between; align-items: baseline;
+  font-size: 0.85rem; font-weight: 400; color: var(--silver); margin-bottom: 0.6rem;
+}
+.input-value { font-family: var(--font-display); font-size: 1.2rem; font-weight: 600; color: var(--gold-light); }
+
+input[type="range"] {
+  -webkit-appearance: none; width: 100%; height: 3px;
+  background: var(--ink-muted); border-radius: 2px; outline: none; cursor: pointer;
+}
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none; width: 18px; height: 18px; background: var(--gold);
+  border-radius: 50%; cursor: pointer;
+  transition: transform 0.2s var(--ease), box-shadow 0.2s var(--ease);
+}
+input[type="range"]::-webkit-slider-thumb:hover { transform: scale(1.2); box-shadow: 0 0 12px rgba(200,164,85,0.4); }
+input[type="range"]::-moz-range-thumb { width: 18px; height: 18px; background: var(--gold); border: none; border-radius: 50%; cursor: pointer; }
+
+.sim-outputs { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+
+.sim-result-card {
+  background: var(--ink-soft); border: 1px solid var(--ink-muted);
+  border-radius: 6px; padding: 1.8rem; transition: all 0.4s var(--ease);
+}
+.sim-result-card:hover { border-color: rgba(200,164,85,0.3); }
+.sim-result-card.highlight {
+  grid-column: 1 / -1;
+  background: linear-gradient(135deg, var(--ink-soft), rgba(200,164,85,0.05));
+  border-color: var(--gold);
+}
+.sim-result-label { font-size: 0.78rem; font-weight: 400; color: var(--silver); margin-bottom: 0.5rem; }
+.sim-result-value {
+  font-family: var(--font-display); font-size: 2.2rem; font-weight: 600;
+  color: var(--pearl); line-height: 1; transition: color 0.3s var(--ease);
+}
+.sim-result-card.highlight .sim-result-value { color: var(--gold-light); font-size: 2.8rem; }
+.sim-result-unit { font-family: var(--font-body); font-size: 0.85rem; font-weight: 400; color: var(--silver); margin-left: 0.3rem; }
+.sim-result-card.highlight .sim-result-unit { color: var(--gold); }
+
+.sim-note {
+  grid-column: 1 / -1;
+  font-size: 0.82rem; font-style: italic; color: var(--silver); line-height: 1.6;
+  border-top: 1px solid var(--ink-muted); padding-top: 1rem; margin-top: 0.5rem;
+}
+
+/* ═══════════════════════════════════════════
+   POURQUOI CE FORMAT
+   ═══════════════════════════════════════════ */
+.why { background: var(--white); }
+.why-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-top: 3rem; }
+.why-card {
+  background: var(--ivory); border-radius: 6px; padding: 2rem;
+  transition: all 0.3s var(--ease);
+}
+.why-card:hover { transform: translateY(-3px); box-shadow: 0 8px 24px rgba(15,25,35,0.06); }
+.why-icon {
+  width: 40px; height: 40px; border-radius: 50%;
+  background: var(--gold-soft); display: flex; align-items: center; justify-content: center;
+  color: var(--gold); margin-bottom: 1rem;
+}
+.why-card h4 { font-family: var(--font-display); font-size: 1.15rem; font-weight: 600; color: var(--ink); margin-bottom: 0.5rem; }
+.why-card p { font-size: 0.88rem; color: var(--slate); line-height: 1.6; }
+
+/* ═══════════════════════════════════════════
+   CTA FINAL
+   ═══════════════════════════════════════════ */
+.cta-final {
+  background: var(--ivory); padding: 6rem 0; text-align: center;
+}
+.cta-final-text {
+  font-family: var(--font-display);
+  font-size: clamp(1.4rem, 2.5vw, 2rem);
+  font-weight: 500; color: var(--ink); max-width: 600px;
+  margin: 0 auto 0.8rem; line-height: 1.4;
+}
+.cta-final-sub {
+  font-size: 1rem; color: var(--slate); margin-bottom: 2.5rem; max-width: 500px; margin-left: auto; margin-right: auto;
+}
+
+/* ═══════════════════════════════════════════
+   FOOTER
+   ═══════════════════════════════════════════ */
+footer {
+  background: var(--ink); padding: 2rem 0; text-align: center;
+  font-size: 0.78rem; color: var(--slate); border-top: 1px solid var(--ink-muted);
+}
+
+/* ═══════════════════════════════════════════
+   RESPONSIVE
+   ═══════════════════════════════════════════ */
+@media (max-width: 900px) {
+  .pains-grid, .axes-grid, .why-grid, .process-timeline { grid-template-columns: 1fr; }
+  .sim-layout { grid-template-columns: 1fr; }
+  .sim-outputs { grid-template-columns: 1fr 1fr; }
+  .hero-stats { flex-direction: column; gap: 1.5rem; }
+  .process-timeline::before { display: none; }
+  .process-step {
+    text-align: left; display: flex; gap: 1.2rem;
+    padding: 0; margin-bottom: 1.5rem;
+  }
+  .process-step-number { margin: 0; flex-shrink: 0; }
+}
+@media (max-width: 600px) {
+  .section { padding: 4rem 0; }
+  .container { padding: 0 1.2rem; }
+  .sim-outputs { grid-template-columns: 1fr; }
+  .hero-content { padding: 7rem 1.2rem 4rem; }
+}
+</style>
+</head>
+<body>
+
+<!-- ═══════════ NAVIGATION ═══════════ -->
+<nav id="nav">
+  <div class="nav-inner">
+    <span class="nav-brand">Pilote · CoS IA-augmenté</span>
+    <a href="#cta-final" class="nav-cta">Planifier un échange</a>
+  </div>
+</nav>
+
+<!-- ═══════════ HERO ═══════════ -->
+<section class="hero" id="hero">
+  <div class="hero-content">
+    <div class="hero-eyebrow">Proposition personnalisée · EY-Parthenon · Avril 2026</div>
+    <h1>Récupérer du temps sur les tâches exécutoires — <em>pour exercer là où tu fais vraiment la différence</em></h1>
+    <p class="hero-sub">Tu transformes des visions floues en actions concrètes pour 12 country leaders et 300 consultants. Pas en rédigeant des CR et des suivis.</p>
+
+    <div class="hero-stats">
+      <div class="hero-stat">
+        <div class="hero-stat-number">55%</div>
+        <div class="hero-stat-label">du temps sur tâches faible ROI</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-number">~7h</div>
+        <div class="hero-stat-label">récupérables par semaine</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-number">8 sem.</div>
+        <div class="hero-stat-label">durée du pilote</div>
+      </div>
+    </div>
+
+    <div class="hero-cta">
+      <a href="#cta-final" class="btn-primary">
+        Échanger 20 minutes
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ CE QUE J'AI ENTENDU ═══════════ -->
+<section class="section context" id="contexte">
+  <div class="container">
+    <div class="reveal">
+      <div class="section-label">Ce que j'ai entendu</div>
+      <h2 class="section-title">Ta réalité, telle que<br>tu l'as décrite</h2>
+    </div>
+    <div class="context-text reveal reveal-delay-1">
+      Tu es Chief of Staff d'EY-Parthenon Financial Services Europe West. Ton rôle : faire le lien entre un patron, douze pays et trois cents consultants. <strong>Traduire la vision en exécution</strong> — et ce, avec 7 à 8 réunions par jour. Ta vraie production se fait tôt le matin, le soir, ou le week-end. Ce n'est pas un accident. C'est une contrainte structurelle qui pèse directement sur ton <strong>triangle temps–argent–qualité de vie</strong>.
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ PAIN POINTS ═══════════ -->
+<section class="section pains" id="pains">
+  <div class="container">
+    <div class="reveal">
+      <div class="section-label">Diagnostic</div>
+      <h2 class="section-title">Les points de friction<br>identifiés ensemble</h2>
+      <p class="section-subtitle">Chaque point a été documenté à partir de tes mots et de comportements observés — pas d'hypothèses, pas de projections.</p>
+    </div>
+
+    <div class="pains-grid">
+
+      <!-- P1 -->
+      <div class="pain-card primary reveal reveal-delay-1" onclick="this.classList.toggle('active')">
+        <div class="pain-header">
+          <span class="pain-badge high">Priorité maximale</span>
+          <div class="pain-toggle"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></div>
+        </div>
+        <h3>50-60% du temps sur tâches à faible ROI</h3>
+        <p class="pain-summary">CR, to-do, follow-up, mails — des tâches que tu exécutes faute d'alternative contextuelle fiable, pas par manque de compétence.</p>
+        <div class="pain-detail">
+          <div class="pain-detail-inner">
+            <p class="pain-quote">« 50 60, franchement. »<br>« Ça, c'est le plus gros. »</p>
+            <div class="pain-scores">
+              <div class="pain-score-item">
+                <span class="pain-score-label">Douleur</span>
+                <div class="pain-score-bar"><div class="pain-score-dot filled"></div><div class="pain-score-dot filled"></div><div class="pain-score-dot filled"></div><div class="pain-score-dot filled"></div><div class="pain-score-dot filled"></div></div>
+              </div>
+              <div class="pain-score-item">
+                <span class="pain-score-label">Fréquence</span>
+                <div class="pain-score-bar"><div class="pain-score-dot filled"></div><div class="pain-score-dot filled"></div><div class="pain-score-dot filled"></div><div class="pain-score-dot filled"></div><div class="pain-score-dot filled"></div></div>
+              </div>
+              <div class="pain-score-item">
+                <span class="pain-score-label">Impact</span>
+                <div class="pain-score-bar"><div class="pain-score-dot filled"></div><div class="pain-score-dot filled"></div><div class="pain-score-dot filled"></div><div class="pain-score-dot filled"></div><div class="pain-score-dot filled"></div></div>
+              </div>
+              <div class="pain-score-item">
+                <span class="pain-score-label">Urgence</span>
+                <div class="pain-score-bar"><div class="pain-score-dot filled"></div><div class="pain-score-dot filled"></div><div class="pain-score-dot filled"></div><div class="pain-score-dot filled"></div><div class="pain-score-dot"></div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- P3 -->
+      <div class="pain-card primary reveal reveal-delay-2" onclick="this.classList.toggle('active')">
+        <div class="pain-header">
+          <span class="pain-badge high">Axe principal</span>
+          <div class="pain-toggle"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></div>
+        </div>
+        <h3>Deep work structurellement absent</h3>
+        <p class="pain-summary">Ta vraie production est repoussée en dehors des heures normales. Ce n'est pas un choix — c'est une conséquence directe de la densité de ton agenda.</p>
+        <div class="pain-detail">
+          <div class="pain-detail-inner">
+            <p class="pain-quote">« Ma vraie production, elle se fait soit tôt le matin, soit le soir, soit le week-end. »<br>« Ça me pose un problème de timing par rapport au triangle. »</p>
+            <div class="pain-scores">
+              <div class="pain-score-item">
+                <span class="pain-score-label">Douleur</span>
+                <div class="pain-score-bar"><div class="pain-score-dot filled"></div><div class="pain-score-dot filled"></div><div class="pain-score-dot filled"></div><div class="pain-score-dot filled"></div><div class="pain-score-dot"></div></div>
+              </div>
+              <div class="pain-score-item">
+                <span class="pain-score-label">Fréquence</span>
+                <div class="pain-score-bar"><div class="pain-score-dot filled"></div><div class="pain-score-dot filled"></div><div class="pain-score-dot filled"></div><div class="pain-score-dot filled"></div><div class="pain-score-dot filled"></div></div>
+              </div>
+              <div class="pain-score-item">
+                <span class="pain-score-label">Impact</span>
+                <div class="pain-score-bar"><div class="pain-score-dot filled"></div><div class="pain-score-dot filled"></div><div class="pain-score-dot filled"></div><div class="pain-score-dot filled"></div><div class="pain-score-dot"></div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- P4 -->
+      <div class="pain-card reveal reveal-delay-3" onclick="this.classList.toggle('active')">
+        <div class="pain-header">
+          <span class="pain-badge medium">Axe secondaire</span>
+          <div class="pain-toggle"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></div>
+        </div>
+        <h3>Coût de transaction du prompt</h3>
+        <p class="pain-summary">Quand le temps presse, tu vas plus vite sans l'IA. Le résultat : l'outil est abandonné précisément quand il serait le plus utile.</p>
+        <div class="pain-detail">
+          <div class="pain-detail-inner">
+            <p class="pain-quote">« Parfois j'ai tellement peu de temps que je vais plus vite le faire moi-même qu'expliquer à l'IA. »</p>
+            <div class="pain-scores">
+              <div class="pain-score-item">
+                <span class="pain-score-label">Douleur</span>
+                <div class="pain-score-bar"><div class="pain-score-dot filled"></div><div class="pain-score-dot filled"></div><div class="pain-score-dot filled"></div><div class="pain-score-dot filled"></div><div class="pain-score-dot"></div></div>
+              </div>
+              <div class="pain-score-item">
+                <span class="pain-score-label">Fréquence</span>
+                <div class="pain-score-bar"><div class="pain-score-dot filled"></div><div class="pain-score-dot filled"></div><div class="pain-score-dot filled"></div><div class="pain-score-dot filled"></div><div class="pain-score-dot filled"></div></div>
+              </div>
+              <div class="pain-score-item">
+                <span class="pain-score-label">Impact</span>
+                <div class="pain-score-bar"><div class="pain-score-dot filled"></div><div class="pain-score-dot filled"></div><div class="pain-score-dot filled"></div><div class="pain-score-dot filled"></div><div class="pain-score-dot"></div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- P6 -->
+      <div class="pain-card reveal reveal-delay-4" onclick="this.classList.toggle('active')">
+        <div class="pain-header">
+          <span class="pain-badge medium">Axe secondaire</span>
+          <div class="pain-toggle"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></div>
+        </div>
+        <h3>Gap méthode pour agentiser ses processus</h3>
+        <p class="pain-summary">Le cas d'usage est identifié. La méthode pour passer à l'agent, non. Le gap est méthodologique, pas technologique.</p>
+        <div class="pain-detail">
+          <div class="pain-detail-inner">
+            <p class="pain-quote">« Je n'ai pas encore la méthode pour aller de "j'ai un cas d'usage" à "j'ai un agent qui tourne". C'est ça le gap. »</p>
+            <div class="pain-scores">
+              <div class="pain-score-item">
+                <span class="pain-score-label">Douleur</span>
+                <div class="pain-score-bar"><div class="pain-score-dot filled"></div><div class="pain-score-dot filled"></div><div class="pain-score-dot filled"></div><div class="pain-score-dot"></div><div class="pain-score-dot"></div></div>
+              </div>
+              <div class="pain-score-item">
+                <span class="pain-score-label">Fréquence</span>
+                <div class="pain-score-bar"><div class="pain-score-dot filled"></div><div class="pain-score-dot filled"></div><div class="pain-score-dot"></div><div class="pain-score-dot"></div><div class="pain-score-dot"></div></div>
+              </div>
+              <div class="pain-score-item">
+                <span class="pain-score-label">Impact</span>
+                <div class="pain-score-bar"><div class="pain-score-dot filled"></div><div class="pain-score-dot filled"></div><div class="pain-score-dot filled"></div><div class="pain-score-dot filled"></div><div class="pain-score-dot filled"></div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Add-on P5 -->
+    <div class="addon-card reveal">
+      <h4>Module add-on — Invisibilité du rôle CoS</h4>
+      <p class="addon-tagline">« Rendre visible ce qui est invisible par nature. »</p>
+      <p>Tu n'as pas de dashboard de ta propre performance. Ce n'est pas urgent — mais c'est un levier à horizon d'un changement de patron. 1 session design + template déployable en 1h.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ PROPOSITION : 2 AXES ═══════════ -->
+<section class="section proposition" id="proposition">
+  <div class="container">
+    <div class="reveal">
+      <div class="section-label">Proposition</div>
+      <h2 class="section-title">Deux axes, un pilote<br>de 8 semaines</h2>
+      <p class="section-subtitle">Pas de grand programme. Un format conçu pour un agenda à 7-8 réunions/jour.</p>
+    </div>
+
+    <div class="axes-grid">
+      <div class="axe-card featured reveal reveal-delay-1">
+        <div class="axe-badge">Axe principal</div>
+        <div class="axe-number">01</div>
+        <h3>Réduire les tâches à faible ROI</h3>
+        <p class="axe-tagline">« Libérer 7h/semaine pour ta vraie valeur ajoutée. »</p>
+        <p>Cartographier les 5 processus les plus chronophages, designer des templates et prompts système, prototyper un agent Copilot opérationnel, transférer.</p>
+        <div class="axe-livrables">
+          <div class="axe-livrable"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg><span>1 agent Copilot opérationnel</span></div>
+          <div class="axe-livrable"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg><span>3 templates contextualisés</span></div>
+          <div class="axe-livrable"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg><span>1 guide de maintenance</span></div>
+          <div class="axe-livrable"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg><span>KPI : % temps récupéré (J0 vs J56)</span></div>
+        </div>
+      </div>
+
+      <div class="axe-card reveal reveal-delay-2">
+        <div class="axe-number">02</div>
+        <h3>Sprint agentisation guidée</h3>
+        <p class="axe-tagline">« Passer de "j'ai un cas d'usage" à "j'ai un agent qui tourne". »</p>
+        <p>2 ateliers dédiés intégrés dans le pilote. L'objectif : te rendre autonome sur la création d'agents, pas te rendre dépendante.</p>
+        <div class="axe-livrables">
+          <div class="axe-livrable"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg><span>1 cartographie processus</span></div>
+          <div class="axe-livrable"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg><span>1 framework réutilisable</span></div>
+          <div class="axe-livrable"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg><span>1 agent prototype créé et testé</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ DISPOSITIF 8 SEMAINES ═══════════ -->
+<section class="section process" id="dispositif">
+  <div class="container">
+    <div class="reveal">
+      <div class="section-label">Méthode</div>
+      <h2 class="section-title">4 phases, 8 semaines chrono</h2>
+      <p class="section-subtitle">Chaque phase produit un livrable concret. Rien n'est laissé en l'air.</p>
+    </div>
+
+    <div class="process-timeline">
+      <div class="process-step reveal reveal-delay-1">
+        <div class="process-step-number">1</div>
+        <div>
+          <div class="step-weeks">S1 — S2</div>
+          <h4>Cartographier</h4>
+          <p>Audit des flux : identifier les 5 processus les plus chronophages, mesurer le temps réel.</p>
+        </div>
+      </div>
+      <div class="process-step reveal reveal-delay-2">
+        <div class="process-step-number">2</div>
+        <div>
+          <div class="step-weeks">S3 — S4</div>
+          <h4>Structurer</h4>
+          <p>Design des templates et prompts système adaptés au contexte EY/Copilot.</p>
+        </div>
+      </div>
+      <div class="process-step reveal reveal-delay-3">
+        <div class="process-step-number">3</div>
+        <div>
+          <div class="step-weeks">S5 — S6</div>
+          <h4>Prototyper</h4>
+          <p>Agent(s) Copilot en test sur cas réels. Ateliers agentisation intégrés.</p>
+        </div>
+      </div>
+      <div class="process-step reveal reveal-delay-4">
+        <div class="process-step-number">4</div>
+        <div>
+          <div class="step-weeks">S7 — S8</div>
+          <h4>Stabiliser</h4>
+          <p>Ajustement, documentation, transfert. Tu es autonome.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ SIMULATEUR ROI ═══════════ -->
+<section class="section simulator" id="simulateur">
+  <div class="container">
+    <div class="reveal">
+      <div class="section-label">Simulateur ROI</div>
+      <h2 class="section-title">Estime ton gain<br>en quelques secondes</h2>
+      <p class="section-subtitle">Les valeurs par défaut correspondent à ce que tu as exprimé spontanément. Ajuste selon ta réalité.</p>
+    </div>
+
+    <div class="sim-layout reveal reveal-delay-1">
+      <div class="sim-inputs">
+        <h3>Tes paramètres</h3>
+        <div class="input-group">
+          <label>Heures travaillées / semaine <span class="input-value" id="val-hours">45h</span></label>
+          <input type="range" id="input-hours" min="35" max="60" step="1" value="45">
+        </div>
+        <div class="input-group">
+          <label>% temps sur tâches faible ROI <span class="input-value" id="val-pct">55%</span></label>
+          <input type="range" id="input-pct" min="30" max="70" step="5" value="55">
+        </div>
+        <div class="input-group">
+          <label>% de gain cible (phase 1) <span class="input-value" id="val-gain">30%</span></label>
+          <input type="range" id="input-gain" min="15" max="50" step="5" value="30">
+        </div>
+        <div class="input-group">
+          <label>Valeur horaire estimée <span class="input-value" id="val-rate">80 €</span></label>
+          <input type="range" id="input-rate" min="50" max="200" step="10" value="80">
+        </div>
+      </div>
+
+      <div class="sim-outputs" id="sim-outputs">
+        <div class="sim-result-card">
+          <div class="sim-result-label">Heures faible ROI / semaine</div>
+          <div class="sim-result-value"><span id="out-low">24,8</span><span class="sim-result-unit">h</span></div>
+        </div>
+        <div class="sim-result-card">
+          <div class="sim-result-label">Heures récupérées / semaine</div>
+          <div class="sim-result-value"><span id="out-week">7,4</span><span class="sim-result-unit">h</span></div>
+        </div>
+        <div class="sim-result-card">
+          <div class="sim-result-label">Heures récupérées / an</div>
+          <div class="sim-result-value"><span id="out-year">386</span><span class="sim-result-unit">h</span></div>
+        </div>
+        <div class="sim-result-card">
+          <div class="sim-result-label">Jours récupérés / an</div>
+          <div class="sim-result-value"><span id="out-days">48</span><span class="sim-result-unit">jours</span></div>
+        </div>
+        <div class="sim-result-card highlight">
+          <div class="sim-result-label">Valeur temps récupéré / an</div>
+          <div class="sim-result-value"><span id="out-value">30 888</span><span class="sim-result-unit">€</span></div>
+        </div>
+        <p class="sim-note">Ces hypothèses sont délibérément prudentes. Le chiffre de 55% est celui que tu as exprimé spontanément, sans induction. Le gain de 30% est le plancher réaliste pour une première phase de 8 semaines.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ POURQUOI CE FORMAT ═══════════ -->
+<section class="section why" id="pourquoi">
+  <div class="container">
+    <div class="reveal">
+      <div class="section-label">Pourquoi ce format</div>
+      <h2 class="section-title">Conçu pour ton contexte,<br>pas contre lui</h2>
+    </div>
+
+    <div class="why-grid">
+      <div class="why-card reveal reveal-delay-1">
+        <div class="why-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+        </div>
+        <h4>Compatible Copilot EY</h4>
+        <p>Tout s'appuie sur ton stack existant. Pas d'outil externe, pas de contournement des politiques de sécurité data.</p>
+      </div>
+      <div class="why-card reveal reveal-delay-2">
+        <div class="why-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        </div>
+        <h4>Effort réaliste</h4>
+        <p>Conçu pour un agenda à 7-8 réunions/jour. Le pilote s'insère dans tes interstices, pas en plus.</p>
+      </div>
+      <div class="why-card reveal reveal-delay-3">
+        <div class="why-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><line x1="20" y1="8" x2="20" y2="14"/><line x1="23" y1="11" x2="17" y2="11"/></svg>
+        </div>
+        <h4>Non-redondant</h4>
+        <p>Complémentaire aux initiatives EY internes. T'aide à définir TES processus, pas à déployer un outil de plus.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ CTA FINAL ═══════════ -->
+<section class="cta-final" id="cta-final">
+  <div class="container">
+    <div class="reveal">
+      <p class="cta-final-text">Est-ce que ce portrait te parle ?</p>
+      <p class="cta-final-sub">Si oui, échangeons 20 minutes — sans agenda commercial. Juste valider les hypothèses et voir si ça a du sens pour toi.</p>
+      <a href="mailto:stanislas@noah-consultant.com?subject=Pilote%20CoS%20IA-augmenté%20—%20Clara%20Naïdji" class="btn-primary-dark">
+        Planifier un échange
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ FOOTER ═══════════ -->
+<footer>
+  <div class="container">
+    <p>Proposition préparée pour Clara Naïdji · Chief of Staff EY-Parthenon · Avril 2026</p>
+  </div>
+</footer>
+
+<!-- ═══════════════════════════════════════════
+     JAVASCRIPT
+     ═══════════════════════════════════════════ -->
+<script>
+(function() {
+  'use strict';
+
+  /* ── Navigation scroll ── */
+  const nav = document.getElementById('nav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 60);
+  });
+
+  /* ── Scroll reveal ── */
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) entry.target.classList.add('visible');
+    });
+  }, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
+  reveals.forEach(el => observer.observe(el));
+
+  /* ══════════════════════════════════════
+     SIMULATEUR ROI
+     ══════════════════════════════════════ */
+  const inputs = {
+    hours: document.getElementById('input-hours'),
+    pct:   document.getElementById('input-pct'),
+    gain:  document.getElementById('input-gain'),
+    rate:  document.getElementById('input-rate')
+  };
+
+  const vals = {
+    hours: document.getElementById('val-hours'),
+    pct:   document.getElementById('val-pct'),
+    gain:  document.getElementById('val-gain'),
+    rate:  document.getElementById('val-rate')
+  };
+
+  const outs = {
+    low:   document.getElementById('out-low'),
+    week:  document.getElementById('out-week'),
+    year:  document.getElementById('out-year'),
+    days:  document.getElementById('out-days'),
+    value: document.getElementById('out-value')
+  };
+
+  function fmt(n) { return n.toLocaleString('fr-FR'); }
+
+  function calculate() {
+    const hours = parseFloat(inputs.hours.value);
+    const pct   = parseInt(inputs.pct.value) / 100;
+    const gain  = parseInt(inputs.gain.value) / 100;
+    const rate  = parseInt(inputs.rate.value);
+
+    const lowROI   = hours * pct;
+    const savedWk  = lowROI * gain;
+    const savedYr  = savedWk * 52;
+    const daysYr   = savedYr / 8;
+    const valueYr  = savedYr * rate;
+
+    vals.hours.textContent = hours + 'h';
+    vals.pct.textContent   = (pct * 100) + '%';
+    vals.gain.textContent  = (gain * 100) + '%';
+    vals.rate.textContent  = fmt(rate) + ' €';
+
+    outs.low.textContent   = fmt(Math.round(lowROI * 10) / 10);
+    outs.week.textContent  = fmt(Math.round(savedWk * 10) / 10);
+    outs.year.textContent  = fmt(Math.round(savedYr));
+    outs.days.textContent  = fmt(Math.round(daysYr));
+    outs.value.textContent = fmt(Math.round(valueYr));
+  }
+
+  Object.values(inputs).forEach(input => input.addEventListener('input', calculate));
+  calculate();
+
+  /* ── Smooth scroll ── */
+  document.querySelectorAll('a[href^="#"]').forEach(link => {
+    link.addEventListener('click', (e) => {
+      e.preventDefault();
+      const target = document.querySelector(link.getAttribute('href'));
+      if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  });
+})();
+</script>
+</body>
+</html>
